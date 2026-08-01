@@ -2,7 +2,7 @@
 
 Implementazione responsive del sito “Egidia-site”, realizzata con React, React Router e Vite.
 
-Versione corrente del pacchetto: **v46 — reveal orizzontali e navbar essenziale**.
+Versione corrente del pacchetto: **v47 — font allineati alla resa Google Fonts**.
 
 ## Avvio
 
@@ -52,7 +52,9 @@ username e nome del repository:
 - gli ancoraggi interni restano compatibili con il router;
 - la build di Vite viene pubblicata dalla cartella corretta, `dist`.
 - Poppins, Playfair Display e Roboto sono inclusi localmente nella build e non
-  dipendono dal caricamento di Google Fonts.
+  dipendono dal caricamento di Google Fonts o dai pacchetti `@fontsource`;
+- i pesi tipografici corrispondono esattamente a quelli richiesti dalla v43:
+  Poppins 300/400/500/600/700, Playfair Display variabile e Roboto 400/500/700.
 
 Dopo aver creato un repository GitHub vuoto, eseguire:
 
@@ -143,6 +145,17 @@ Create React App e non viene usata da Vite.
 - Rimossi telefono ed e-mail dalla navbar desktop e dal menu mobile.
 - Conservati telefono ed e-mail nel footer, nella pagina Contatti e nei moduli,
   dove continuano a essere disponibili per l'utente.
+
+# Versione 47 — Font allineati alla v43
+
+- Sostituiti i precedenti font forniti dai pacchetti `@fontsource` con file
+  WOFF2 espliciti conservati in `src/assets/fonts`.
+- Aggiornato Roboto alla revisione 3.015, la stessa rilevata nella versione
+  Google Fonts della v43, per uniformare larghezze e metriche dei testi.
+- Ripristinato Playfair Display nel formato variabile usato dalla versione di
+  riferimento, inclusi gli assi di peso normali e corsivi.
+- Conservate inalterate le correzioni v46: reveal orizzontali contenuti e
+  navbar priva di telefono ed e-mail.
 
 ## Gestione delle traduzioni
 
