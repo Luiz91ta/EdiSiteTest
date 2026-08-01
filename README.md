@@ -2,7 +2,7 @@
 
 Implementazione responsive del sito “Egidia-site”, realizzata con React, React Router e Vite.
 
-Versione corrente del pacchetto: **v44 — GitHub Pages ready**.
+Versione corrente del pacchetto: **v45 — GitHub Pages layout fix**.
 
 ## Avvio
 
@@ -51,6 +51,8 @@ username e nome del repository:
 - immagini, icone e video locali rispettano automaticamente il base path;
 - gli ancoraggi interni restano compatibili con il router;
 - la build di Vite viene pubblicata dalla cartella corretta, `dist`.
+- Poppins, Playfair Display e Roboto sono inclusi localmente nella build e non
+  dipendono dal caricamento di Google Fonts.
 
 Dopo aver creato un repository GitHub vuoto, eseguire:
 
@@ -113,6 +115,24 @@ Create React App e non viene usata da Vite.
 - CTA testuali della Home con triangolo animato verticalmente e allineato al testo;
 - prime sezioni di Servizi, Contatti, Preventivo e Team adattate alla viewport desktop, con altezza naturale di sicurezza quando il contenuto richiede più spazio;
 - stile globale e breakpoint in `src/styles.css`.
+
+# Versione 45 — Correzione resa online
+
+- Inclusi localmente Poppins, Playfair Display e Roboto con i pesi realmente
+  utilizzati dal sito, eliminando i cambi di metrica durante il caricamento.
+- Eliminato l'overflow orizzontale causato dalle animazioni di ingresso da
+  destra e dalle slide duplicate del carosello Team.
+- Resi verticali i reveal delle sezioni, così l'animazione non modifica mai la
+  larghezza dipinta della pagina.
+- Disattivato lo scorrimento fluido globale e mantenuto quello esplicito delle
+  CTA: l'apertura e i cambi di route partono immediatamente dalla posizione
+  corretta.
+- Impostato il ripristino manuale della posizione per evitare che GitHub Pages
+  riapra la Home a metà pagina.
+- Ridotto a quattro secondi il fallback del loader video; il poster garantisce
+  comunque la resa immediata della hero.
+- Rafforzato il comportamento `prefers-reduced-motion` per utenti e dispositivi
+  che richiedono animazioni ridotte.
 
 ## Gestione delle traduzioni
 

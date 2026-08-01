@@ -309,7 +309,9 @@ function Hero() {
   }
 
   useEffect(() => {
-    const fallbackTimer = window.setTimeout(handleVideoReady, 14000)
+    // Il poster rende gia completa la hero: su hosting statico non teniamo
+    // bloccata l'interfaccia se il download del video e piu lento del previsto.
+    const fallbackTimer = window.setTimeout(handleVideoReady, 4000)
     return () => {
       window.clearTimeout(fallbackTimer)
       if (hideLoaderTimer.current) window.clearTimeout(hideLoaderTimer.current)
@@ -561,9 +563,9 @@ export default function App() {
     const scrollFrame = window.requestAnimationFrame(() => {
       if (location.hash) {
         const target = document.getElementById(location.hash.slice(1))
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        if (target) target.scrollIntoView({ behavior: 'auto', block: 'start' })
       } else {
-        window.scrollTo({ top: 0, behavior: 'auto' })
+        window.scrollTo(0, 0)
       }
     })
 
