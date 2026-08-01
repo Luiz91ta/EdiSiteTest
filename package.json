@@ -1,0 +1,29 @@
+{
+  "name": "egidia-taurino-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "i18next": "^25.3.2",
+    "lucide-react": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "react-i18next": "^15.6.1",
+    "react-router-dom": "^7.9.6",
+    "react-toastify": "^11.0.5",
+    "typescript": "latest",
+    "vite": "latest",
+    "yup": "^1.7.1"
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
+  }
+}
