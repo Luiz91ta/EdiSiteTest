@@ -7,8 +7,6 @@ import {
   ArrowUpRight,
   ChevronDown,
   Globe2,
-  Mail,
-  Phone,
 } from 'lucide-react'
 import ContactForm from './components/ContactForm'
 import AnimatedStatValue from './components/AnimatedStatValue'
@@ -171,8 +169,6 @@ function Header() {
         </nav>
 
         <aside className="navbar-meta" aria-label={t('navigation.quickContacts')}>
-          <a className="navbar-meta__contact" href={getPhoneHref(STUDIO_PHONE_PRIMARY)}><Phone aria-hidden="true" />{STUDIO_PHONE_PRIMARY}</a>
-          <a className="navbar-meta__contact" href={`mailto:${STUDIO_EMAIL}`}><Mail aria-hidden="true" />{STUDIO_EMAIL}</a>
           <a className="navbar-meta__portal" href="https://www.miocondominio.eu/" target="_blank" rel="noreferrer">{t('navigation.portal')}</a>
         </aside>
 
@@ -246,8 +242,6 @@ function Header() {
             style={{ '--mobile-item-delay': '500ms', '--mobile-item-exit-delay': '0ms' }}
             aria-label={t('navigation.quickContacts')}
           >
-            <a href={getPhoneHref(STUDIO_PHONE_PRIMARY)} tabIndex={open ? 0 : -1}><Phone aria-hidden="true" />{STUDIO_PHONE_PRIMARY}</a>
-            <a href={`mailto:${STUDIO_EMAIL}`} tabIndex={open ? 0 : -1}><Mail aria-hidden="true" />{STUDIO_EMAIL}</a>
             <div className="mobile-language-switch" aria-label={t('language.change')}>
               {LANGUAGES.map((language, index) => (
                 <span key={language.code}>

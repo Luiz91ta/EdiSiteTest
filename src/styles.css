@@ -3816,15 +3816,16 @@ body,
   max-width: 100%;
 }
 
-/* Il reveal resta visibile e morbido, ma si muove soltanto sull'asse verticale:
- * non modifica mai la larghezza dipinta della pagina. */
-[data-reveal],
-[data-reveal="left"],
-[data-reveal="right"] {
+/* Il reveal verticale resta riservato agli elementi marcati come "up" o privi
+ * di direzione. Le varianti left/right tornano a entrare orizzontalmente; il
+ * clipping globale mantiene la pagina confinata alla viewport. */
+[data-reveal] {
   transform: translate3d(0, 16px, 0);
   transition: opacity .55s ease, transform .62s cubic-bezier(.22,.75,.25,1);
 }
 
+[data-reveal="left"] { transform: translate3d(-34px, 0, 0); }
+[data-reveal="right"] { transform: translate3d(34px, 0, 0); }
 [data-reveal="scale"] { transform: scale(.988); }
 [data-reveal].is-visible { transform: none; }
 

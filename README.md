@@ -2,7 +2,7 @@
 
 Implementazione responsive del sito “Egidia-site”, realizzata con React, React Router e Vite.
 
-Versione corrente del pacchetto: **v45 — GitHub Pages layout fix**.
+Versione corrente del pacchetto: **v46 — reveal orizzontali e navbar essenziale**.
 
 ## Avvio
 
@@ -133,6 +133,16 @@ Create React App e non viene usata da Vite.
   comunque la resa immediata della hero.
 - Rafforzato il comportamento `prefers-reduced-motion` per utenti e dispositivi
   che richiedono animazioni ridotte.
+
+# Versione 46 — Reveal orizzontali e navbar essenziale
+
+- Ripristinati i reveal da sinistra e da destra per tutti gli elementi marcati
+  con `data-reveal="left"` e `data-reveal="right"`.
+- Conservato il contenimento orizzontale della pagina per impedire alle
+  animazioni di generare scrollbar o spostamenti del layout.
+- Rimossi telefono ed e-mail dalla navbar desktop e dal menu mobile.
+- Conservati telefono ed e-mail nel footer, nella pagina Contatti e nei moduli,
+  dove continuano a essere disponibili per l'utente.
 
 ## Gestione delle traduzioni
 
