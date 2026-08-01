@@ -176,6 +176,13 @@ a { color: inherit; text-decoration: none; }
 .team-page { flex: 0 0 100%; display: flex; align-items: center; justify-content: center; gap: 24px; min-width: 0; padding: 18px 10px 20px; }
 .team-member { position: relative; z-index: 1; flex: 0 0 var(--team-card-basis); width: var(--team-card-basis); max-width: 326px; min-width: 0; opacity: .68; outline: none; text-align: center; transform: scale(.88); transform-origin: center; transition: transform .65s cubic-bezier(.22,.75,.25,1), opacity .45s ease, filter .45s ease; touch-action: pan-y; -webkit-touch-callout: none; cursor: pointer; }
 .team-member::after { content: ''; position: absolute; right: 20%; bottom: 44px; left: 20%; height: 1px; transform: scaleX(0); background: var(--gold); transition: transform .5s cubic-bezier(.22,.75,.25,1); }
+/* La versione precedente ancorava il divider a un valore fisso (44px dal
+ * fondo della card). Sotto i 520px .team-member__role perde altezza propria
+ * (vedi min-height:0 più sotto) mentre l'offset restava invariato: il
+ * divider finiva per scendere oltre il testo e sovrapporsi ai pallini di
+ * paginazione, che distano solo 12px dal carosello. Qui riduciamo l'offset
+ * e aumentiamo il distacco del carosello dalla paginazione per ricreare
+ * margine di sicurezza reale. */
 .team-member.is-active { z-index: 2; opacity: 1; transform: scale(1.04); }
 .team-member.is-active::after { transform: scaleX(1); }
 .team-member:focus-visible .avatar { outline: 2px solid var(--gold); outline-offset: 5px; }
@@ -1160,6 +1167,9 @@ a { color: inherit; text-decoration: none; }
   .contact-offices__heading h2 { font-size: 52px; }
   .contact-offices__gallery { padding-block: 42px; }
   .team-member__role { min-height: 0; }
+  .team-member::after { bottom: 28px; }
+  .team-carousel { padding-bottom: 14px; }
+  .team-pagination { margin-top: 20px; }
   .services-hero { min-height: 700px; }
   .services-hero__heading h1 { font-size: 49px; }
   .services-hero__heading > p:last-child { margin-top: 27px; font-size: 15px; }
