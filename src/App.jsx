@@ -357,7 +357,7 @@ function Hero() {
       <div className="shell hero__content" data-reveal="up">
         <h1>{t('home.hero.titleLine1')}<br /><span>{t('home.hero.titleLine2')}</span></h1>
         <p className="hero__subtitle">{t('home.hero.subtitle')}</p>
-        <Link className="button button--gold" to="/preventivo">{t('common.requestQuote')}</Link>
+        <Link className="button button--gold" to="/preventivo#modulo-preventivo">{t('common.requestQuote')}</Link>
       </div>
       <button className="scroll-cue" onClick={() => scrollTo('chi-siamo')}>{t('home.hero.discover')} <LinkTriangle /></button>
       {showLoader && (

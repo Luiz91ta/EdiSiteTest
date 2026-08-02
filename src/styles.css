@@ -1010,7 +1010,7 @@ a { color: inherit; text-decoration: none; }
   .booking-result__icon { width: 38px; height: 38px; }
   .booking-result__copy strong { font-size: 13px; }
   .booking-result__copy > span { font-size: 10px; }
-  .map-card { height: 300px; }
+  .map-card { height: 340px; }
   .booking-modal__header h3 { font-size: 24px; }
   .booking-calendar-nav { grid-template-columns: 38px 1fr 38px; gap: 6px; }
   .booking-calendar-nav > p { font-size: 12px; }
@@ -1101,6 +1101,7 @@ a { color: inherit; text-decoration: none; }
   .contact-map__heading { grid-template-columns: 1fr; gap: 25px; margin-bottom: 38px; }
   .contact-map__heading > p { max-width: 650px; }
   .contact-map__frame { height: 430px; border-radius: 24px; }
+  .map-card { height: 430px; }
   .about-hero { padding-block: 62px 95px; }
   .about-hero__grid { grid-template-columns: 1fr; gap: 58px; }
   .about-hero__copy h1 { font-size: clamp(56px,12vw,82px); }
@@ -1190,6 +1191,7 @@ a { color: inherit; text-decoration: none; }
   .contact-map { padding-block: 72px; }
   .contact-map__heading h2 { font-size: 45px; }
   .contact-map__frame { height: 340px; border-radius: 18px; }
+  .map-card { height: 340px; }
   .about-hero { padding-block: 52px 72px; }
   .about-hero__copy h1 { font-size: 50px; }
   .about-hero__copy > p:last-child { margin-top: 27px; font-size: 16px; }
@@ -1540,7 +1542,7 @@ a { color: inherit; text-decoration: none; }
   background: #eee8e9;
 }
 .news-featured__visual--book img {
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
 }
 .news-featured__visual--book::after { display: none; }
@@ -3722,14 +3724,25 @@ a { color: inherit; text-decoration: none; }
   }
 
   /* Protezione esplicita dello stato aperto anche quando l'header è già nella
-   * sua forma compatta: overlay, voci e metadati condividono lo stesso livello. */
-  .site-header.menu-open .mobile-nav.open .mobile-nav__item {
-    color: white;
-    opacity: 1;
-    visibility: visible;
-    transform: translate3d(0,0,0);
+   * sua forma compatta: overlay, voci e metadati condividono lo stesso livello.
+   * Uso !important perché nel foglio di stile sono rimaste alcune regole più
+   * vecchie (pre-fix a schermo intero) legate a .mobile-nav in stato scrolled:
+   * pur risultando in teoria già sovrascritte dall'ordine delle regole, questo
+   * blocco elimina ogni ambiguità residua per lo scenario segnalato (scroll +
+   * apertura menu su mobile). */
+  .site-header.is-scrolled.menu-open .mobile-nav,
+  .site-header.menu-open .mobile-nav.open {
+    background: var(--ink) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
   }
-  .site-header.menu-open .mobile-nav.open .mobile-nav__pages button.active { color: var(--gold); }
+  .site-header.menu-open .mobile-nav.open .mobile-nav__item {
+    color: white !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translate3d(0,0,0) !important;
+  }
+  .site-header.menu-open .mobile-nav.open .mobile-nav__pages button.active { color: var(--gold) !important; }
 
   /* Ogni slide mobile occupa esattamente una finestra: il gap è interno alla
    * card e non altera il punto matematico a cui si agganciano frecce e swipe. */
@@ -3764,15 +3777,15 @@ a { color: inherit; text-decoration: none; }
     align-items: center;
     justify-self: end;
     gap: 8px;
-    color: rgba(255,255,255,.52);
+    color: rgba(255,255,255,.82);
     font-family: var(--font-poppins);
     font-size: clamp(13px,3.5vw,16px);
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.35;
     text-align: right;
   }
-  .footer__credit strong { color: rgba(194,181,151,.82); font-weight: 500; }
-  .footer__credit img { width: 18px; height: 18px; opacity: .68; }
+  .footer__credit strong { color: rgba(194,181,151,.92); font-weight: 600; }
+  .footer__credit img { width: 18px; height: 18px; opacity: .85; }
 }
 
 @media (max-width: 520px) {

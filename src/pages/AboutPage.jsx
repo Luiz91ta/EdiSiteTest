@@ -142,7 +142,7 @@ export default function AboutPage() {
         <div className="shell">
           <p>{t('about.ctaLead')}</p>
           <h2>{t('about.ctaTitle')}</h2>
-          <Link className="button button--gold" to="/preventivo">
+          <Link className="button button--gold" to="/preventivo#modulo-preventivo">
             {t('common.requestQuote')} <ArrowUpRight aria-hidden="true" />
           </Link>
         </div>
