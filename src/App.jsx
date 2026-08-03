@@ -427,7 +427,7 @@ function Pillars() {
         <p>{t('home.pillars.why')}</p>
         <div className="columns-art">
           <picture>
-            <source media="(max-width: 920px)" srcSet="/images/colonne-mobile.png" />
+            <source media="(max-width: 920px)" srcSet={siteMedia.home.columnsMobile} />
             <img src={siteMedia.home.columns} alt={t('home.pillars.imageAlt')} />
           </picture>
         </div>

@@ -21,6 +21,7 @@ const siteMediaCatalog = {
     cityPanorama: '/images/taranto.png',
     administrator: '/images/egidia-office.png',
     columns: '/images/columns.png',
+    columnsMobile: '/images/colonne-mobile.png',
     appointmentOffice: '/images/office.png',
   },
   about: {
