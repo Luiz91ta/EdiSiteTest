@@ -2432,24 +2432,36 @@ a { color: inherit; text-decoration: none; }
 .closing-cta .button--gold:hover { background: var(--ink-soft); }
 
 .miocondominio-banner {
-  padding: clamp(35px, 4vw, 45px) 0;
+  padding: clamp(20px, 3vw, 30px) 0;
+  background: var(--ink);
+  color: white;
+  text-align: center;
 }
 .miocondominio-flex {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 25px;
+  gap: 18px;
 }
 .miocondominio-text {
   max-width: 800px;
 }
 .miocondominio-banner p {
-  font-size: clamp(14px, 1.1vw, 18px);
-  margin-bottom: 6px;
+  color: rgba(194,181,151,.85);
+  font-family: var(--font-poppins);
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin: 0 0 4px;
 }
 .miocondominio-banner h2 {
-  font-size: clamp(22px, 2.3vw, 32px);
-  margin-bottom: 0;
+  color: white;
+  font-family: var(--font-playfair);
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0;
 }
 
 @media (min-width: 921px) {

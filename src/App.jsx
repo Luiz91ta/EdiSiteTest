@@ -518,7 +518,7 @@ function HomePage() {
   return (
     <main>
       <Hero />
-      <section className="miocondominio-banner closing-cta" data-reveal="scale">
+      <section className="miocondominio-banner" data-reveal="scale">
         <div className="shell miocondominio-flex">
           <div className="miocondominio-text">
             <p>L'amministrazione a portata di click.</p>
