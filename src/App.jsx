@@ -168,10 +168,6 @@ function Header() {
           ))}
         </nav>
 
-        <aside className="navbar-meta" aria-label={t('navigation.quickContacts')}>
-          <a className="navbar-meta__portal" href="https://www.miocondominio.eu/" target="_blank" rel="noreferrer">{t('navigation.portal')}</a>
-        </aside>
-
         <div className="language-picker" ref={languageRef}>
           <button
             className="language-picker__trigger"
@@ -522,6 +518,15 @@ function HomePage() {
   return (
     <main>
       <Hero />
+      <section className="miocondominio-banner closing-cta" data-reveal="scale">
+        <div className="shell">
+          <p>L'amministrazione a portata di click.</p>
+          <h2>Accedi all'area riservata per consultare documenti, situazione contabile e comunicazioni.</h2>
+          <a className="button button--gold" href="https://www.miocondominio.eu/" target="_blank" rel="noreferrer">
+            Mio Condominio <ArrowUpRight aria-hidden="true" />
+          </a>
+        </div>
+      </section>
       <Intro />
       <Administrator />
       <Pillars />
