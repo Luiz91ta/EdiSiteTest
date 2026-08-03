@@ -44,7 +44,7 @@ export default function QuotePage() {
         </div>
       </section>
 
-      <section className="quote-main" id="modulo-preventivo">
+      <section className="quote-main">
         <div className="shell quote-main__grid">
           <div className="quote-main__intro" data-reveal="left">
             <p className="page-kicker">{t('quote.introKicker')}</p>
