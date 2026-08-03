@@ -519,9 +519,11 @@ function HomePage() {
     <main>
       <Hero />
       <section className="miocondominio-banner closing-cta" data-reveal="scale">
-        <div className="shell">
-          <p>L'amministrazione a portata di click.</p>
-          <h2>Accedi all'area riservata per consultare documenti, situazione contabile e comunicazioni.</h2>
+        <div className="shell miocondominio-flex">
+          <div className="miocondominio-text">
+            <p>L'amministrazione a portata di click.</p>
+            <h2>Accedi all'area riservata per consultare documenti, situazione contabile e comunicazioni.</h2>
+          </div>
           <a className="button button--gold" href="https://www.miocondominio.eu/" target="_blank" rel="noreferrer">
             Mio Condominio <ArrowUpRight aria-hidden="true" />
           </a>
