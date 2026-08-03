@@ -203,15 +203,15 @@ a { color: inherit; text-decoration: none; }
 .team-cta { margin-top: 64px; }
 
 .appointment { padding: 60px 0 96px; scroll-margin-top: 80px; }
-.appointment .shell { width: min(1572px, calc(100% - 156px)); }
+.appointment .shell { width: min(1572px, calc(100% - 156px)); max-width: 100%; box-sizing: border-box; }
 .appointment .section-title { font-size: var(--type-appointment-title); font-weight: 400; }
 .appointment .section-title span { font-weight: 600; }
 .appointment__lead { max-width: 1250px; margin: 15px auto 40px; color: #555; font-family: var(--font-poppins); font-size: var(--type-hours); font-weight: 300; font-style: italic; line-height: 1.75; text-align: center; }
 .appointment__lead span { display: block; }
 .booking-hint { margin-top: 3px; }
-.office-photo { position: relative; aspect-ratio: 1572 / 716; height: auto; overflow: hidden; border-radius: 30px; box-shadow: var(--shadow); background: #d8cbbd; }
+.office-photo { position: relative; width: 100%; max-width: 100%; box-sizing: border-box; aspect-ratio: 1572 / 716; height: auto; overflow: hidden; border-radius: 30px; box-shadow: var(--shadow); background: #d8cbbd; }
 .office-photo__image { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: center; }
-.booking-panel { position: absolute; left: 50%; bottom: 92px; width: clamp(285px,22vw,350px); display: flex; align-items: stretch; transform: translateX(-50%); overflow: hidden; border: 1px solid rgba(255,255,255,.5); border-radius: 16px; background: white; box-shadow: 0 14px 40px rgba(0,0,0,.24); }
+.booking-panel { position: absolute; left: 50%; bottom: 92px; width: clamp(285px,22vw,350px); max-width: calc(100% - 24px); box-sizing: border-box; display: flex; align-items: stretch; transform: translateX(-50%); overflow: hidden; border: 1px solid rgba(255,255,255,.5); border-radius: 16px; background: white; box-shadow: 0 14px 40px rgba(0,0,0,.24); }
 .booking-card { width: 100%; min-width: 0; min-height: 76px; display: grid; grid-template-columns: 24px minmax(0,1fr) 44px; align-items: center; gap: 14px; padding: 12px 12px 12px 22px; color: var(--ink); border: 0; background: white; cursor: pointer; text-align: left; transition: background-color .2s ease, box-shadow .2s ease; }
 .booking-card:hover { background: #f8f5ef; }
 .booking-card:focus-visible { outline: 2px solid var(--gold-dark); outline-offset: -4px; }
@@ -229,7 +229,7 @@ a { color: inherit; text-decoration: none; }
 .booking-result__copy small { color: var(--gold-dark); font-family: var(--font-poppins); font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
 .booking-result__copy strong { overflow: hidden; font-family: var(--font-poppins); font-size: clamp(14px,1vw,17px); font-weight: 500; line-height: 1.3; text-overflow: ellipsis; text-transform: capitalize; white-space: nowrap; }
 .booking-result__copy > span { color: #6d7174; font-family: var(--font-poppins); font-size: 12px; }
-.map-card { position: relative; aspect-ratio: 1572 / 677; height: auto; margin-top: 48px; overflow: hidden; border: 1px solid #d5d5d1; border-radius: 24px; background: #f8f7f1; box-shadow: 0 16px 45px rgba(42,46,49,.09); }
+.map-card { position: relative; width: 100%; max-width: 100%; box-sizing: border-box; aspect-ratio: 1572 / 677; height: auto; margin-top: 48px; overflow: hidden; border: 1px solid #d5d5d1; border-radius: 24px; background: #f8f7f1; box-shadow: 0 16px 45px rgba(42,46,49,.09); }
 .map-card::after { content: ''; position: absolute; z-index: 1; inset: 0; border: 1px solid rgba(194,181,151,.28); border-radius: inherit; pointer-events: none; }
 .studio-map__frame, .map-card__map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border: 0; }
 
@@ -986,7 +986,6 @@ a { color: inherit; text-decoration: none; }
   .intro h2 { font-size: 39px; }
   .intro__heading p { font-size: 16px; }
   .city-panorama { height: 280px; }
-  .stat { justify-content: start; }
   .administrator__copy p:not(.eyebrow),
   .pillars__description { font-size: 16px; }
   .administrator__grid { width: calc(100% - 16px); margin-left: 16px; }
@@ -2708,8 +2707,12 @@ a { color: inherit; text-decoration: none; }
   animation-iteration-count: infinite;
 }
 
-/* Centratura stabile della CTA e linea larga esattamente quanto il testo. */
+/* Centratura stabile della CTA e linea larga esattamente quanto il testo.
+ * .text-link di base è inline-flex: i margini auto non hanno alcun effetto
+ * sui box inline, quindi qui il box diventa block-level (flex, non inline-flex)
+ * pur mantenendo lo stesso layout interno icona+testo. */
 .text-link.centered {
+  display: flex;
   width: max-content;
   margin-right: auto;
   margin-left: auto;
@@ -3401,6 +3404,11 @@ a { color: inherit; text-decoration: none; }
     width: 100%;
     height: 100dvh;
     overflow: hidden;
+    /* Annulla backdrop-filter quando il menu è aperto: backdrop-filter crea
+     * uno stacking context che intrappola i figli position:fixed ritagliandoli
+     * in modo errato rispetto alla viewport nello stato is-scrolled. */
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
   .site-header.menu-open .navbar {
     position: relative;
@@ -3735,6 +3743,16 @@ a { color: inherit; text-decoration: none; }
     background: var(--ink) !important;
     opacity: 1 !important;
     visibility: visible !important;
+    /* clip-path è la proprietà che effettua l'animazione di apertura/chiusura;
+     * nello stato scrolled il contesto di compositing dell'header la applica
+     * rispetto all'header ridotto anziché alla viewport — le voci sono
+     * tecnicamente visibili ma fisicamente tagliate fuori dal pannello. */
+    clip-path: inset(0 0 0% 0) !important;
+    /* Promuove il pannello a un livello grafico (compositing layer) separato:
+     * previene i rari glitch di ripaint di alcuni browser/emulatori su elementi
+     * position:fixed quando lo stato cambia rapidamente (scroll + apertura). */
+    transform: translateZ(0);
+    will-change: transform;
   }
   .site-header.menu-open .mobile-nav.open .mobile-nav__item {
     color: white !important;
