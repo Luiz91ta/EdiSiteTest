@@ -425,7 +425,12 @@ function Pillars() {
     <section className="pillars">
       <div className="pillars__art" data-reveal="left">
         <p>{t('home.pillars.why')}</p>
-        <div className="columns-art"><img src={siteMedia.home.columns} alt={t('home.pillars.imageAlt')} /></div>
+        <div className="columns-art">
+          <picture>
+            <source media="(max-width: 920px)" srcSet="/images/colonne-mobile.png" />
+            <img src={siteMedia.home.columns} alt={t('home.pillars.imageAlt')} />
+          </picture>
+        </div>
       </div>
       <div className="pillars__copy" data-reveal="right">
         <p className="eyebrow light">{t('home.pillars.kicker')}</p>
